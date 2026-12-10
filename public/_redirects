@@ -1,0 +1,10 @@
+# Redirecciones 301 desde URLs antiguas de WordPress (ajustar según mapa real de URLs)
+/wp-content/uploads/* /catalogo 301
+/categoria-producto/:slug /catalogo?cat=:slug 301
+/product-category/:slug /catalogo?cat=:slug 301
+/producto/:slug /catalogo/:slug 301
+/product/:slug /catalogo/:slug 301
+/tienda /catalogo 301
+/shop /catalogo 301
+/nosotros /personalizacion 301
+/contactenos /contacto 301

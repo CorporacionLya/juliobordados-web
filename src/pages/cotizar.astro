@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuoteCartForm from '../components/QuoteCartForm';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`Carrito de Cotización | ${SITE.name}`}
+  description="Revisa los productos seleccionados, completa tus datos y envía tu solicitud de cotización por correo y WhatsApp."
+>
+  <script
+    slot="head"
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+    async
+    defer
+  ></script>
+
+  <section class="bg-brand-950 py-10 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h1 class="text-3xl font-extrabold">Carrito de Cotización B2B</h1>
+      <p class="mt-2 text-sm text-slate-300">
+        Sin pagos en línea: envía tu resumen directamente a nuestro equipo comercial por correo y WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <QuoteCartForm
+      client:load
+      whatsappNumber={SITE.whatsappNumber}
+      turnstileSiteKey={SITE.turnstileSiteKey}
+    />
+  </section>
+</BaseLayout>

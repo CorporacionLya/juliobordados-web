@@ -1,0 +1,387 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkshopMediaGallery from '../components/WorkshopMediaGallery.astro';
+import {
+  CLIENT_LOGOS,
+  FAQS,
+  RECENT_PROJECTS,
+  SITE,
+  TRUST_PILLARS,
+} from '../data/site';
+import { getCategoriesByLevel, getCategoryName } from '../data/categories';
+
+const allProducts = await getCollection('products');
+const featuredProducts = allProducts.filter((p) => p.data.featured);
+const heroFeatured = featuredProducts[0] ?? allProducts[0];
+const level1Categories = getCategoriesByLevel(1);
+---
+
+<BaseLayout>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-brand-950 text-white">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-24">
+      <div class="space-y-6 lg:col-span-7">
+        <div class="inline-flex items-center gap-2 rounded-full border border-accent-400/30 bg-brand-900 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-accent-400">
+          Fabricación Directa + Bordado Industrial Multicabezal
+        </div>
+        <h1 class="text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-5xl leading-tight">
+          Merchandising, Textiles Corporativos y{' '}
+          <span class="text-accent-400">Bordado a Gran Escala</span>
+        </h1>
+        <p class="max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
+          Equipamos a tu empresa con uniformes, polos piqué, casacas, chalecos y kits
+          corporativos. Además, operamos{' '}
+          <strong class="text-white">servicio de bordado computarizado por volumen</strong>{' '}
+          para garantizar que cada prenda salga con acabados de primera calidad y entrega puntual.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a
+            href="/catalogo"
+            class="inline-flex items-center justify-center rounded-lg bg-white px-6 py-3.5 text-sm font-bold text-brand-950 shadow-lg transition hover:bg-slate-100"
+          >
+            Explorar Catálogo B2B
+          </a>
+          <a
+            href="/personalizacion"
+            class="inline-flex items-center justify-center rounded-lg border border-slate-500 bg-brand-900/70 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-accent-400 hover:text-accent-400"
+          >
+            Cotizar Servicio de Bordado
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 border-t border-slate-800 pt-6 text-center sm:text-left">
+          <div>
+            <p class="text-2xl font-extrabold text-accent-400">+5,000</p>
+            <p class="text-xs text-slate-400">Prendas bordadas al mes</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold text-accent-400">35</p>
+            <p class="text-xs text-slate-400">Categorías en 3 niveles</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold text-accent-400">100%</p>
+            <p class="text-xs text-slate-400">Muestra física previa</p>
+          </div>
+        </div>
+      </div>
+
+      {
+        heroFeatured && (
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-slate-700/80 bg-brand-900/80 p-5 shadow-2xl">
+              <div class="mb-3 flex items-center justify-between">
+                <span class="rounded-md bg-accent-500/20 px-2.5 py-1 text-xs font-semibold text-accent-400">
+                  Producto / Servicio Destacado
+                </span>
+                <span class="text-xs text-slate-400">Mín. {heroFeatured.data.minOrder} uds.</span>
+              </div>
+              <a href={`/catalogo/${heroFeatured.id}`} class="block overflow-hidden rounded-xl bg-white p-2">
+                <img
+                  src={heroFeatured.data.images[0]}
+                  alt={heroFeatured.data.title}
+                  width="600"
+                  height="450"
+                  class="h-56 w-full object-contain"
+                />
+              </a>
+              <div class="mt-4 space-y-2">
+                <h2 class="text-lg font-bold text-white">{heroFeatured.data.title}</h2>
+                <p class="text-sm text-slate-300 line-clamp-2">
+                  {heroFeatured.data.shortDescription}
+                </p>
+                <div class="flex items-center justify-between pt-2">
+                  <span class="text-xs text-slate-400">Entrega: {heroFeatured.data.leadTime}</span>
+                  <a
+                    href={`/catalogo/${heroFeatured.id}`}
+                    class="text-sm font-semibold text-accent-400 hover:underline"
+                  >
+                    Ver ficha técnica →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- Client Logos -->
+  <section class="border-b border-slate-200 bg-white py-8">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <p class="mb-5 text-center text-xs font-semibold uppercase tracking-widest text-slate-500">
+        Empresas e industrias que confían en nuestra confección y bordado
+      </p>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        {
+          CLIENT_LOGOS.map((client) => (
+            <div class="flex flex-col items-center justify-center rounded-lg border border-slate-100 bg-slate-50 px-3 py-4 text-center">
+              <span class="text-sm font-bold text-brand-900">{client.name}</span>
+              <span class="text-[11px] text-slate-500">{client.sector}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería de Categorías -->
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-extrabold text-brand-950 sm:text-3xl">
+          Líneas de Catálogo Corporativo
+        </h2>
+        <p class="mt-2 text-slate-600">
+          Explora nuestras 5 líneas principales y filtra entre 35 categorías especializadas.
+        </p>
+      </div>
+      <a href="/catalogo" class="text-sm font-semibold text-brand-700 hover:underline">
+        Ver catálogo completo →
+      </a>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        level1Categories.map((cat, idx) => (
+          <a
+            href={`/catalogo?cat=${cat.slug}`}
+            class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-brand-600 hover:shadow-md"
+          >
+            <div>
+              <span class="inline-block rounded-md bg-brand-900/5 px-2.5 py-1 text-xs font-bold text-brand-700">
+                0{idx + 1}
+              </span>
+              <h3 class="mt-3 text-base font-bold text-brand-950 group-hover:text-brand-700">
+                {cat.name}
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-slate-600">{cat.description}</p>
+            </div>
+            <span class="mt-4 text-xs font-semibold text-accent-600 group-hover:translate-x-1 transition inline-block">
+              Explorar línea →
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Bloque Especial: Servicio de Bordado a Gran Cantidad -->
+  <section class="bg-brand-900 py-16 text-white">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+      <div class="space-y-5">
+        <span class="inline-block rounded-md border border-accent-400/40 bg-brand-950 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-400">
+          Respaldo Industrial Propio
+        </span>
+        <h2 class="text-2xl font-extrabold sm:text-3xl">
+          También atendemos servicio de bordado a gran cantidad para tu marca
+        </h2>
+        <p class="text-slate-300 leading-relaxed">
+          A diferencia de intermediarios que tercerizan la personalización, en{' '}
+          <strong class="text-white">JulioBordados</strong> contamos con taller propio equipado
+          con bordadoras industriales multicabezal. Esto nos permite atender tanto pedidos
+          completos (prenda + bordado) como{' '}
+          <strong class="text-accent-400">servicio de bordado por volumen</strong> sobre tus
+          propias prendas, gorras o cortes textiles.
+        </p>
+        <ul class="space-y-2.5 text-sm text-slate-200">
+          <li class="flex items-start gap-2">
+            <span class="font-bold text-accent-400">✓</span>
+            Ponchado digital optimizado para evitar fruncidos y cortes de hilo.
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="font-bold text-accent-400">✓</span>
+            Muestra física de aprobación antes de iniciar el lote completo.
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="font-bold text-accent-400">✓</span>
+            Control de calidad unidad por unidad, deshilachado y doblado final.
+          </li>
+        </ul>
+        <div class="pt-2">
+          <a
+            href="/catalogo/servicio-bordado-gran-volumen"
+            class="inline-flex items-center rounded-lg bg-white px-5 py-3 text-sm font-bold text-brand-950 transition hover:bg-slate-100"
+          >
+            Cotizar Maquila de Bordado
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-700 bg-white p-4 shadow-xl">
+        <img
+          src="/images/products/bordado-industrial-1.svg"
+          alt="Servicio de bordado computarizado multicabezal JulioBordados"
+          width="600"
+          height="450"
+          class="h-72 w-full object-contain"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería Real del Taller: Fotos y Clips -->
+  <WorkshopMediaGallery />
+
+  <!-- Argumentos de Confianza -->
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+    <div class="mb-10 text-center">
+      <h2 class="text-2xl font-extrabold text-brand-950 sm:text-3xl">
+        ¿Por qué elegir a JulioBordados?
+      </h2>
+      <p class="mt-2 text-slate-600">
+        Calidad comprobable desde la tela y el ponchado hasta la entrega final.
+      </p>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        TRUST_PILLARS.map((pillar) => (
+          <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <span class="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-brand-800">
+              {pillar.badge}
+            </span>
+            <h3 class="mt-4 text-base font-bold text-brand-950">{pillar.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{pillar.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Productos Destacados -->
+  <section class="border-y border-slate-200 bg-white py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-brand-950 sm:text-3xl">
+            Soluciones más cotizadas
+          </h2>
+          <p class="mt-2 text-slate-600">
+            Agrega productos a tu carrito de cotización y recibe tu presupuesto por WhatsApp o correo.
+          </p>
+        </div>
+        <a href="/catalogo" class="text-sm font-semibold text-brand-700 hover:underline">
+          Ver todos los productos →
+        </a>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          allProducts.slice(0, 4).map((product) => (
+            <article class="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50 transition hover:shadow-md">
+              <a href={`/catalogo/${product.id}`} class="bg-white p-3">
+                <img
+                  src={product.data.images[0]}
+                  alt={product.data.title}
+                  width="600"
+                  height="450"
+                  loading="lazy"
+                  class="h-44 w-full object-contain"
+                />
+              </a>
+              <div class="flex flex-1 flex-col justify-between p-4">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-700">
+                    {getCategoryName(product.data.categoryLevel3)}
+                  </span>
+                  <h3 class="mt-1 text-base font-bold text-brand-950">
+                    <a href={`/catalogo/${product.id}`} class="hover:text-brand-700">
+                      {product.data.title}
+                    </a>
+                  </h3>
+                  <p class="mt-1.5 text-xs text-slate-600 line-clamp-2">
+                    {product.data.shortDescription}
+                  </p>
+                </div>
+                <div class="mt-4 flex items-center justify-between border-t border-slate-200 pt-3">
+                  <span class="text-xs font-medium text-slate-500">
+                    Mín. {product.data.minOrder} uds.
+                  </span>
+                  <a
+                    href={`/catalogo/${product.id}`}
+                    class="rounded-md bg-brand-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-800"
+                  >
+                    Ver ficha
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos Recientes -->
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+    <div class="mb-10">
+      <h2 class="text-2xl font-extrabold text-brand-950 sm:text-3xl">Proyectos Recientes</h2>
+      <p class="mt-2 text-slate-600">
+        Producciones corporativas de alto volumen ejecutadas con control de calidad interno.
+      </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        RECENT_PROJECTS.map((proj) => (
+          <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-wider text-accent-600">
+              {proj.category}
+            </span>
+            <h3 class="mt-2 text-lg font-bold text-brand-950">{proj.title}</h3>
+            <p class="mt-1 text-xs font-medium text-slate-500">{proj.client}</p>
+            <p class="mt-3 text-sm text-slate-600">{proj.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="border-t border-slate-200 bg-white py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <h2 class="mb-8 text-center text-2xl font-extrabold text-brand-950 sm:text-3xl">
+        Preguntas Frecuentes
+      </h2>
+      <div class="space-y-3">
+        {
+          FAQS.map((faq) => (
+            <details class="group rounded-xl border border-slate-200 bg-slate-50 p-5 open:bg-white open:shadow-sm">
+              <summary class="cursor-pointer list-none font-semibold text-brand-950 flex items-center justify-between gap-4">
+                <span>{faq.q}</span>
+                <span class="text-brand-700 font-bold group-open:rotate-45 transition">+</span>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 rounded-2xl bg-brand-950 p-8 text-center text-white">
+        <h3 class="text-xl font-bold">¿Listo para cotizar tu próximo pedido corporativo?</h3>
+        <p class="mt-2 text-sm text-slate-300">
+          Agenda una videollamada comercial o arma tu lista de productos en segundos.
+        </p>
+        <div class="mt-5 flex flex-wrap justify-center gap-3">
+          <a
+            href="/cotizar"
+            class="rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-brand-950 hover:bg-slate-100"
+          >
+            Ir al Carrito de Cotización
+          </a>
+          <a
+            href={SITE.scheduleUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg border border-slate-500 px-5 py-2.5 text-sm font-semibold text-white hover:border-accent-400"
+          >
+            Agendar Cita Comercial
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CatalogBrowser from '../../components/CatalogBrowser';
+
+const entries = await getCollection('products');
+const products = entries.map((entry) => ({
+  slug: entry.id,
+  ...entry.data,
+}));
+---
+
+<BaseLayout
+  title="Catálogo B2B de Textiles, Merchandising y Bordado | JulioBordados"
+  description="Explora 35 categorías en 3 niveles: ropa corporativa, seguridad industrial, merchandising textil, promocionales y servicio de bordado a gran volumen."
+>
+  <section class="bg-brand-950 py-12 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h1 class="text-3xl font-extrabold sm:text-4xl">Catálogo Corporativo B2B</h1>
+      <p class="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">
+        Selecciona productos o nuestro servicio de bordado industrial por volumen, ajusta cantidades
+        y envía tu solicitud por WhatsApp o correo.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <CatalogBrowser client:load products={products} />
+  </section>
+</BaseLayout>

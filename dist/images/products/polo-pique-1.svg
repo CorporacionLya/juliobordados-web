@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" rx="16" fill="#F1F5F9"/>
+  <rect x="40" y="40" width="520" height="370" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <path d="M220 120 L260 100 C275 115 325 115 340 100 L380 120 L430 165 L395 205 L365 180 L365 340 L235 340 L235 180 L205 205 L170 165 Z" fill="#0F1D3D" stroke="#1E3A8A" stroke-width="4"/>
+  <path d="M265 103 L300 160 L335 103" stroke="#D97706" stroke-width="4" fill="none"/>
+  <rect x="315" y="185" width="32" height="18" rx="3" fill="#D97706"/>
+  <text x="300" y="382" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#334155">POLO PIQUÉ CORPORATIVO + BORDADO</text>
+</svg>

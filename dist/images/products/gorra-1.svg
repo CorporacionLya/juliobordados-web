@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" rx="16" fill="#F1F5F9"/>
+  <rect x="40" y="40" width="520" height="370" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <path d="M210 220 C210 145 390 145 390 220 L390 250 L210 250 Z" fill="#0F1D3D"/>
+  <path d="M180 250 L435 250 C415 275 350 285 210 265 Z" fill="#1E3A8A"/>
+  <rect x="265" y="185" width="70" height="30" rx="6" fill="#F59E0B"/>
+  <text x="300" y="355" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#334155">GORRA DRILL BORDADO 3D</text>
+</svg>

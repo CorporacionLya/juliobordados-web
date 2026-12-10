@@ -1,0 +1,88 @@
+---
+import { WORKSHOP_MEDIA } from '../data/gallery';
+---
+
+<section class="border-y border-slate-200 bg-slate-50 py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-accent-600">
+          Transparencia y Respaldo Real
+        </span>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-brand-950 sm:text-3xl">
+          Nuestro Taller y Trabajos en Producción
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm text-slate-600">
+          Conoce nuestra planta operando en tiempo real: maquinaria multicabezal, pruebas físicas
+          y entregas reales para empresas.
+        </p>
+      </div>
+      <a
+        href="/contacto"
+        class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-brand-950 shadow-xs transition hover:border-brand-800"
+      >
+        Solicitar visita o videollamada en planta →
+      </a>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        WORKSHOP_MEDIA.map((item) => (
+          <article class="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition hover:shadow-md">
+            <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+              {item.type === 'video' && item.src ? (
+                <video
+                  src={item.src}
+                  poster={item.poster}
+                  controls
+                  muted
+                  playsinline
+                  preload="metadata"
+                  class="h-full w-full object-cover"
+                />
+              ) : item.type === 'video' ? (
+                <div class="relative h-full w-full bg-brand-950/5 flex flex-col items-center justify-center p-4 text-center">
+                  <img
+                    src={item.poster}
+                    alt={item.title}
+                    width="600"
+                    height="450"
+                    loading="lazy"
+                    class="h-full w-full object-contain opacity-90"
+                  />
+                  <div class="absolute inset-0 flex flex-col items-center justify-center bg-brand-950/45 text-white p-3">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-brand-950 shadow-md">
+                      ▶
+                    </span>
+                    <span class="mt-2 rounded bg-brand-950/80 px-2 py-0.5 text-[10px] font-medium text-slate-200">
+                      Espacio listo para tu clip .mp4
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <img
+                  src={item.src}
+                  alt={item.title}
+                  width="600"
+                  height="450"
+                  loading="lazy"
+                  class="h-full w-full object-contain p-3"
+                />
+              )}
+              <span class="absolute left-3 top-3 rounded-md bg-brand-950/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-xs">
+                {item.tag}
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col justify-between p-4">
+              <div>
+                <h3 class="text-sm font-bold text-brand-950 leading-snug">{item.title}</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-600">{item.caption}</p>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

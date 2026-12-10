@@ -1,0 +1,72 @@
+---
+import { SITE } from '../data/site';
+import { getCategoriesByLevel } from '../data/categories';
+
+const level1Categories = getCategoriesByLevel(1);
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-800 bg-brand-950 text-slate-300">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-4">
+    <div class="space-y-4">
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-900 border border-brand-700 font-black text-accent-400">
+          JB
+        </div>
+        <span class="text-lg font-extrabold text-white">{SITE.name}</span>
+      </div>
+      <p class="text-sm leading-relaxed text-slate-400">
+        Fabricación directa de textiles corporativos, merchandising empresarial y{' '}
+        <strong class="text-slate-200">servicio de bordado computarizado a gran escala</strong> con
+        maquinaria multicabezal propia.
+      </p>
+      <div class="inline-block rounded-md border border-accent-500/40 bg-brand-900 px-3 py-1.5 text-xs font-medium text-accent-400">
+        Capacidad industrial: +5,000 prendas/mes
+      </div>
+    </div>
+
+    <div>
+      <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Catálogo B2B</h3>
+      <ul class="space-y-2 text-sm">
+        {
+          level1Categories.map((cat) => (
+            <li>
+              <a href={`/catalogo?cat=${cat.slug}`} class="hover:text-accent-400 transition">
+                {cat.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Empresa y Recursos</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="/personalizacion" class="hover:text-accent-400 transition">Servicio de Bordado y Técnicas</a></li>
+        <li><a href="/guias" class="hover:text-accent-400 transition">Guías de Compra B2B</a></li>
+        <li><a href="/cotizar" class="hover:text-accent-400 transition">Carrito de Cotización</a></li>
+        <li><a href="/contacto" class="hover:text-accent-400 transition">Contacto y Ubicación</a></li>
+        <li>
+          <a href={SITE.scheduleUrl} target="_blank" rel="noopener noreferrer" class="text-accent-400 hover:underline">
+            Agendar cita comercial
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Atención Corporativa</h3>
+      <ul class="space-y-2.5 text-sm text-slate-400">
+        <li><strong class="text-slate-200">Dirección:</strong> {SITE.address}</li>
+        <li><strong class="text-slate-200">WhatsApp:</strong> {SITE.whatsappDisplay}</li>
+        <li><strong class="text-slate-200">Correo:</strong> {SITE.email}</li>
+        <li><strong class="text-slate-200">Horario:</strong> {SITE.hours}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-slate-800/80 px-4 py-5 text-center text-xs text-slate-500">
+    © {year} {SITE.legalName} Todos los derechos reservados. Sitio optimizado sin rastreadores invasivos.
+  </div>
+</footer>

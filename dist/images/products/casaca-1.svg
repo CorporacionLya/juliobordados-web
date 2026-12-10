@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" rx="16" fill="#F1F5F9"/>
+  <rect x="40" y="40" width="520" height="370" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <path d="M200 115 L255 95 L345 95 L400 115 L440 175 L395 210 L375 185 L375 340 L225 340 L225 185 L205 210 L160 175 Z" fill="#1E3A8A"/>
+  <rect x="225" y="245" width="150" height="22" fill="#F59E0B"/>
+  <rect x="225" y="290" width="150" height="14" fill="#CBD5E1"/>
+  <text x="300" y="382" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#334155">CASACA IMPERMEABLE TASLAN</text>
+</svg>

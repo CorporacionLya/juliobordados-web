@@ -1,0 +1,44 @@
+backend:
+  name: github
+  repo: TU_USUARIO_GITHUB/juliobordados-web
+  branch: main
+
+locale: es
+media_folder: public/images/products
+public_folder: /images/products
+
+collections:
+  - name: products
+    label: Productos y Servicios
+    folder: src/content/products
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "SKU", name: "sku", widget: "string" }
+      - { label: "Nombre del Producto", name: "title", widget: "string" }
+      - { label: "Descripción Corta", name: "shortDescription", widget: "text" }
+      - { label: "Categoría Nivel 1 (slug)", name: "categoryLevel1", widget: "string" }
+      - { label: "Categoría Nivel 2 (slug)", name: "categoryLevel2", widget: "string" }
+      - { label: "Categoría Nivel 3 (slug)", name: "categoryLevel3", widget: "string" }
+      - { label: "Pedido Mínimo", name: "minOrder", widget: "number", value_type: "int", min: 1 }
+      - { label: "Destacado en Home", name: "featured", widget: "boolean", default: false }
+      - { label: "Personalizaciones", name: "personalization", widget: "list", field: { label: "Técnica", name: "item", widget: "string" } }
+      - { label: "Materiales", name: "materials", widget: "string" }
+      - { label: "Colores", name: "colors", widget: "list", field: { label: "Color", name: "item", widget: "string" } }
+      - { label: "Tallas (opcional)", name: "sizes", widget: "list", required: false, field: { label: "Talla", name: "item", widget: "string" } }
+      - { label: "Imágenes (2 a 4)", name: "images", widget: "list", min: 2, max: 4, field: { label: "Imagen", name: "image", widget: "image" } }
+      - { label: "Tiempo de Entrega", name: "leadTime", widget: "string" }
+      - { label: "Descripción Detallada", name: "body", widget: "markdown" }
+
+  - name: guides
+    label: Guías B2B (Blog SEO)
+    folder: src/content/guides
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Resumen SEO", name: "description", widget: "text" }
+      - { label: "Fecha (YYYY-MM-DD)", name: "publishDate", widget: "string" }
+      - { label: "Categoría", name: "category", widget: "string" }
+      - { label: "Tiempo de Lectura", name: "readTime", widget: "string", default: "4 min" }
+      - { label: "Contenido", name: "body", widget: "markdown" }

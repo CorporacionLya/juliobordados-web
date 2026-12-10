@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkshopMediaGallery from '../components/WorkshopMediaGallery.astro';
+import { SITE } from '../data/site';
+
+const techniques = [
+  {
+    title: 'Bordado Computarizado a Gran Escala (Especialidad)',
+    badge: 'Taller Propio Multicabezal',
+    description:
+      'Atendemos tanto prendas fabricadas por nosotros como servicio de maquila de bordado sobre tus propias prendas, gorras, mochilas o cortes textiles. Capacidad para cientos o miles de unidades con hilos de alta tenacidad.',
+    idealFor: 'Polos piqué, camisas, casacas, chalecos drill, gorras 3D, mochilas y parches.',
+  },
+  {
+    title: 'Estampado Serigráfico y Plastisol',
+    badge: 'Alto Rendimiento',
+    description:
+      'Recomendado para campañas publicitarias masivas, polos jersey y gráficas de gran formato en pecho o espalda con excelente solidez de color.',
+    idealFor: 'Polos publicitarios, bolsas de tocuyo/notex y eventos masivos.',
+  },
+  {
+    title: 'Transfer DTF de Alta Definición',
+    badge: 'Full Color',
+    description:
+      'Reproducción fiel de degradados, fotografías y logos complejos sin límite de colores sobre telas claras u oscuras.',
+    idealFor: 'Poleras, tote bags, prendas técnicas y tirajes con diseños multicolores.',
+  },
+  {
+    title: 'Grabado Láser e Impresión UV',
+    badge: 'Merchandising Rígido',
+    description:
+      'Marcado permanente de precisión sobre metal, bambú o acabados mate sin desgaste por lavado o fricción.',
+    idealFor: 'Tomatodos térmicos, termos, placas metálicas, lapiceros y libretas.',
+  },
+];
+
+const processSteps = [
+  {
+    step: '01',
+    title: 'Evaluación y Ponchado Digital',
+    desc: 'Revisamos tu logotipo vectorial, definimos puntadas, densidad y carta de hilos Pantone.',
+  },
+  {
+    step: '02',
+    title: 'Muestra Física de Aprobación',
+    desc: 'Antes de producir el lote completo, aprobamos juntos una muestra real bordada o estampada.',
+  },
+  {
+    step: '03',
+    title: 'Producción en Línea Multicabezal',
+    desc: 'Ejecución paralela en máquinas industriales con calibración continua de tensión y entretela.',
+  },
+  {
+    step: '04',
+    title: 'Control de Calidad y Despacho',
+    desc: 'Limpieza de hilos, revisión pieza por pieza, doblado por tallas y entrega puntual.',
+  },
+];
+---
+
+<BaseLayout
+  title={`Servicio de Bordado Industrial y Personalización | ${SITE.name}`}
+  description="Conoce nuestro taller de bordado computarizado a gran cantidad y técnicas de personalización para ropa corporativa y merchandising B2B."
+>
+  <section class="bg-brand-950 py-14 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <span class="inline-block rounded-md border border-accent-400/40 bg-brand-900 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-400">
+        Taller Propio de Alta Capacidad
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold sm:text-4xl">
+        Servicio de Bordado a Gran Cantidad y Personalización B2B
+      </h1>
+      <p class="mt-3 max-w-3xl text-slate-300 leading-relaxed">
+        No tercerizamos el acabado de tu marca. Al operar nuestras propias máquinas bordadoras
+        industriales multicabezal, garantizamos uniformidad, rapidez y control de calidad en cada
+        lote, tanto en productos completos como en servicio de maquila de bordado.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        techniques.map((tech) => (
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <span class="inline-block rounded-full bg-brand-900/10 px-3 py-1 text-xs font-bold text-brand-800">
+              {tech.badge}
+            </span>
+            <h2 class="mt-3 text-xl font-bold text-brand-950">{tech.title}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{tech.description}</p>
+            <p class="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
+              <strong class="text-slate-700">Ideal para:</strong> {tech.idealFor}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-y border-slate-200 bg-white py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h2 class="mb-8 text-center text-2xl font-extrabold text-brand-950">
+        Nuestro Proceso de Calidad en 4 Pasos
+      </h2>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          processSteps.map((item) => (
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-5">
+              <span class="text-2xl font-black text-accent-600">{item.step}</span>
+              <h3 class="mt-2 text-base font-bold text-brand-950">{item.title}</h3>
+              <p class="mt-2 text-sm text-slate-600">{item.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 text-center">
+        <a
+          href="/catalogo/servicio-bordado-gran-volumen"
+          class="inline-flex items-center rounded-lg bg-brand-900 px-6 py-3 text-sm font-bold text-white hover:bg-brand-800"
+        >
+          Solicitar Cotización de Bordado por Volumen
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <WorkshopMediaGallery />
+</BaseLayout>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" rx="16" fill="#F1F5F9"/>
+  <rect x="40" y="40" width="520" height="370" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <circle cx="300" cy="210" r="95" fill="#0F1D3D" stroke="#D97706" stroke-width="6" stroke-dasharray="10 6"/>
+  <path d="M255 210 L285 240 L350 175" stroke="#F59E0B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="300" y="355" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#334155">DETALLE DE BORDADO ALTA DENSIDAD</text>
+</svg>

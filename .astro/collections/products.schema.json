@@ -1,0 +1,87 @@
+{
+  "$ref": "#/definitions/products",
+  "definitions": {
+    "products": {
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "shortDescription": {
+          "type": "string"
+        },
+        "categoryLevel1": {
+          "type": "string"
+        },
+        "categoryLevel2": {
+          "type": "string"
+        },
+        "categoryLevel3": {
+          "type": "string"
+        },
+        "minOrder": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "featured": {
+          "type": "boolean",
+          "default": false
+        },
+        "personalization": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "materials": {
+          "type": "string"
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sizes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "maxItems": 4
+        },
+        "leadTime": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sku",
+        "title",
+        "shortDescription",
+        "categoryLevel1",
+        "categoryLevel2",
+        "categoryLevel3",
+        "minOrder",
+        "personalization",
+        "materials",
+        "colors",
+        "images",
+        "leadTime"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

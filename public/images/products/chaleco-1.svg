@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" rx="16" fill="#F1F5F9"/>
+  <rect x="40" y="40" width="520" height="370" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <path d="M210 105 L260 105 L275 150 L325 150 L340 105 L390 105 L405 190 L385 200 L385 335 L215 335 L215 200 L195 190 Z" fill="#D97706"/>
+  <rect x="215" y="245" width="170" height="20" fill="#E2E8F0"/>
+  <rect x="215" y="285" width="170" height="20" fill="#E2E8F0"/>
+  <rect x="235" y="185" width="45" height="30" rx="4" fill="#0F1D3D"/>
+  <text x="300" y="382" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#334155">CHALECO DRILL + CINTA REFLECTIVA</text>
+</svg>
