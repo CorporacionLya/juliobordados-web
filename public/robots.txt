@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://juliobordados.com/sitemap-index.xml
+Sitemap: https://juliobordados-web.juliobordados.workers.dev/sitemap-index.xml

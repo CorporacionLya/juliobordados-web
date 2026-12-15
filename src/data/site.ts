@@ -5,7 +5,7 @@ export const SITE = {
   tagline: 'Textiles Corporativos, Merchandising y Bordado Industrial a Gran Escala',
   description:
     'Fabricación y acabado de productos textiles, ropa corporativa, merchandising empresarial y servicio de bordado computarizado de alta capacidad desde 2017. Emitimos factura y boleta electrónica.',
-  url: 'https://juliobordados-web.lesterzegarra25.workers.dev',
+  url: 'https://juliobordados-web.juliobordados.workers.dev',
   whatsappNumber: '51949080670',
   whatsappDisplay: '+51 949 080 670',
   email: 'jaan_n_82@hotmail.com',

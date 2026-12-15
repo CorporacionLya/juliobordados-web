@@ -15,7 +15,7 @@ const securityHeaders = {
 };
 
 export default defineConfig({
-  site: 'https://juliobordados.com',
+  site: 'https://juliobordados-web.juliobordados.workers.dev',
   integrations: [react(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
