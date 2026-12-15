@@ -2,6 +2,7 @@
   "name": "juliobordados-web",
   "compatibility_date": "2025-12-01",
   "main": "worker.ts",
+  "keep_vars": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
