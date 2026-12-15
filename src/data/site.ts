@@ -1,19 +1,20 @@
 export const SITE = {
   name: 'JulioBordados',
-  legalName: 'JulioBordados S.A.C.',
+  legalName: 'Aroni Navarro Julio Alfonso',
+  ruc: '10418428100',
   tagline: 'Textiles Corporativos, Merchandising y Bordado Industrial a Gran Escala',
   description:
-    'Fabricación de ropa corporativa, merchandising empresarial y servicio de bordado computarizado de alta capacidad para empresas. Cotiza por volumen con calidad garantizada.',
-  url: 'https://juliobordados.com',
-  whatsappNumber: '51999999999', // Reemplazar con número real en formato internacional sin +
-  whatsappDisplay: '+51 999 999 999',
-  email: 'cotizaciones@juliobordados.com',
-  phone: '(01) 000-0000',
-  address: 'Av. Industrial 1234, Lima, Perú',
-  scheduleUrl: 'https://calendly.com/juliobordados/asesoria-corporativa',
+    'Fabricación y acabado de productos textiles, ropa corporativa, merchandising empresarial y servicio de bordado computarizado de alta capacidad desde 2017. Emitimos factura y boleta electrónica.',
+  url: 'https://juliobordados-web.lesterzegarra25.workers.dev',
+  whatsappNumber: '51949080670',
+  whatsappDisplay: '+51 949 080 670',
+  email: 'jaan_n_82@hotmail.com',
+  phone: '+51 949 080 670',
+  address: 'Av. Abancay 149, Int. 306, Urb. Barrios Altos, Lima, Perú',
+  scheduleUrl: 'https://wa.me/51949080670?text=Hola%20JulioBordados%2C%20deseo%20agendar%20una%20cita%20o%20visita%20comercial.',
   mapEmbedUrl:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.9646!2d-77.0428!3d-12.0464!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDAyJzQ3LjAiUyA3N8KwMDInMzQuMSJX!5e0!3m2!1ses!2spe!4v1700000000000',
-  hours: 'Lunes a Viernes: 8:30 a.m. - 6:00 p.m. | Sábados: 9:00 a.m. - 1:00 p.m.',
+    'https://maps.google.com/maps?q=Av.%20Abancay%20149,%20Lima,%20Peru&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  hours: 'Lunes a Viernes: 9:00 a.m. - 6:00 p.m. | Sábados: 9:00 a.m. - 1:00 p.m.',
   turnstileSiteKey: import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA',
 };
 
