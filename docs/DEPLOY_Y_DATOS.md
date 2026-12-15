@@ -36,4 +36,7 @@
    - Activa SSL en modo **Full (Strict)** y **Always Use HTTPS**.
    - Configura los registros **SPF, DKIM y DMARC** indicados por Resend.
    - Crea una regla de **WAF Rate Limiting** para `POST /api/quote` (ej. máx. 5 peticiones/minuto por IP).
-5. Para usar el panel visual `/admin` (Decap CMS), actualiza `repo:` en `public/admin/config.yml` con tu repositorio de GitHub.
+5. Para usar el panel visual `/admin` (Decap CMS):
+   - Actualiza `repo:` y `base_url:` en `public/admin/config.yml` con tu repositorio de GitHub y tu URL pública.
+   - Crea una **GitHub OAuth App** (*Settings → Developer settings → OAuth Apps*) con *Authorization callback URL* apuntando a `https://tu-dominio/api/callback`.
+   - Agrega `GITHUB_CLIENT_ID` y `GITHUB_CLIENT_SECRET` en las variables de entorno de Cloudflare Pages (los endpoints `functions/api/auth.ts` y `functions/api/callback.ts` ya están listos).

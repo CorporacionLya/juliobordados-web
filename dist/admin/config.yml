@@ -1,7 +1,9 @@
 backend:
   name: github
-  repo: TU_USUARIO_GITHUB/juliobordados-web
+  repo: CorporacionLya/juliobordados-web
   branch: main
+  base_url: https://juliobordados.com # Cambiar a tu URL *.pages.dev mientras pruebas
+  auth_endpoint: api/auth
 
 locale: es
 media_folder: public/images/products
