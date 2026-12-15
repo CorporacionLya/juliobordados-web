@@ -13,6 +13,7 @@ const products = defineCollection({
     minOrder: z.number().int().positive(),
     featured: z.boolean().default(false),
     personalization: z.array(z.string()),
+    extraPersonalization: z.array(z.string()).optional(),
     materials: z.string(),
     colors: z.array(z.string()),
     sizes: z.array(z.string()).optional(),

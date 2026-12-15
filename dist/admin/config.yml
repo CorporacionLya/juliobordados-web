@@ -99,6 +99,18 @@ collections:
           - "Grabado Láser"
           - "Serigrafía"
           - "Aplicación de Parche"
+          - "Sublimación"
+          - "Vinil Textil"
+          - "Impresión UV"
+          - "Tampografía"
+          - "Estampado Reflectivo"
+          - "Repujado"
+      - label: "Otras técnicas personalizadas (opcional)"
+        name: "extraPersonalization"
+        widget: "list"
+        required: false
+        hint: "Si necesitas una técnica que no está en la lista de arriba, haz clic en + para escribirla."
+        field: { label: "Nueva técnica", name: "item", widget: "string" }
       - label: "Material / Tela"
         name: "materials"
         widget: "string"

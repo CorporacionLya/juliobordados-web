@@ -36,6 +36,12 @@
             "type": "string"
           }
         },
+        "extraPersonalization": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "materials": {
           "type": "string"
         },

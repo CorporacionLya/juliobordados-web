@@ -16,6 +16,10 @@ export async function getStaticPaths() {
 
 const { product } = Astro.props;
 const { Content } = await render(product);
+const allPersonalizations = [
+  ...product.data.personalization,
+  ...(product.data.extraPersonalization ?? []),
+];
 
 const productSchema = {
   '@context': 'https://schema.org',
@@ -82,7 +86,7 @@ const productSchema = {
           sku={product.data.sku}
           title={product.data.title}
           minOrder={product.data.minOrder}
-          personalizations={product.data.personalization}
+          personalizations={allPersonalizations}
           image={product.data.images[0]}
         />
 
