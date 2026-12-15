@@ -44,12 +44,13 @@ export default {
     headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
     headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
-    headers.set('Cross-Origin-Opener-Policy', 'same-origin');
 
     if (url.pathname.startsWith('/admin')) {
+      headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
       headers.set('X-Robots-Tag', 'noindex, nofollow');
       headers.set('Content-Security-Policy', ADMIN_CSP);
     } else {
+      headers.set('Cross-Origin-Opener-Policy', 'same-origin');
       headers.set('Content-Security-Policy', DEFAULT_CSP);
     }
 
