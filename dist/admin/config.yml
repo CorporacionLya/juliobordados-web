@@ -16,6 +16,8 @@ collections:
     folder: src/content/products
     create: true
     slug: "{{slug}}"
+    editor:
+      preview: false
     summary: "{{title}} ({{sku}}) — Mín. {{minOrder}} uds."
     fields:
       - label: "Código interno (SKU)"
@@ -160,6 +162,8 @@ collections:
     folder: src/content/guides
     create: true
     slug: "{{slug}}"
+    editor:
+      preview: false
     fields:
       - { label: "Título", name: "title", widget: "string" }
       - { label: "Resumen SEO", name: "description", widget: "text" }

@@ -5,6 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <title>Panel de Administración | JulioBordados</title>
+    <style>
+      body {
+        background-color: #f8fafc !important;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      }
+
+      /* Barra superior corporativa JulioBordados */
+      header[class*="AppHeader"] {
+        background-color: #0a1423 !important;
+        border-bottom: 2px solid #b8893a !important;
+      }
+      header[class*="AppHeader"] a,
+      header[class*="AppHeader"] button {
+        color: #f8fafc !important;
+      }
+
+      /* Centrar el formulario en una tarjeta limpia y cómoda (sin vista previa confusa) */
+      div[class*="EditorContainer"] {
+        background-color: #f8fafc !important;
+      }
+      div[class*="ControlPaneContainer"] {
+        max-width: 860px !important;
+        margin: 24px auto 64px auto !important;
+        background: #ffffff !important;
+        padding: 28px 32px !important;
+        border-radius: 14px !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+      }
+
+      /* Etiquetas legibles en lugar de texto gris diminuto */
+      label[class*="FieldLabel"] {
+        background-color: #11223a !important;
+        color: #ffffff !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.02em !important;
+        text-transform: none !important;
+        border-radius: 6px 6px 0 0 !important;
+        padding: 5px 10px !important;
+      }
+
+      /* Inputs y selectores más cómodos */
+      input[type="text"],
+      input[type="number"],
+      textarea,
+      div[class*="Control"] > div {
+        border-radius: 0 8px 8px 8px !important;
+        font-size: 14px !important;
+      }
+    </style>
   </head>
   <body>
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
