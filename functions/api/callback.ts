@@ -14,22 +14,38 @@ function getCookie(cookieHeader: string | null, name: string): string | null {
 
 function renderPopupResponse(status: 'success' | 'error', payload: Record<string, string>) {
   const message = `authorization:github:${status}:${JSON.stringify(payload)}`;
+  const statusText =
+    status === 'error'
+      ? `Error: ${payload.message || 'No se pudo iniciar sesión.'}`
+      : 'Completando inicio de sesión...';
+
   const html = `<!doctype html>
 <html lang="es">
   <head><meta charset="utf-8" /><title>Autenticación GitHub</title></head>
-  <body>
-    <p>Completando inicio de sesión...</p>
+  <body style="font-family: system-ui, sans-serif; padding: 24px;">
+    <p id="status">${statusText.replaceAll('<', '&lt;').replaceAll('>', '&gt;')}</p>
     <script>
       (function () {
         var msg = ${JSON.stringify(message)};
+        var sent = false;
+        function sendAuth(targetOrigin) {
+          if (sent || !window.opener) return;
+          sent = true;
+          window.opener.postMessage(msg, targetOrigin || window.location.origin);
+          setTimeout(function () { window.close(); }, 300);
+        }
         function receiveMessage(e) {
-          window.opener.postMessage(msg, e.origin);
+          if (e.origin !== window.location.origin) return;
           window.removeEventListener('message', receiveMessage, false);
-          window.close();
+          sendAuth(e.origin);
         }
         window.addEventListener('message', receiveMessage, false);
         if (window.opener) {
-          window.opener.postMessage('authorizing:github', '*');
+          window.opener.postMessage('authorizing:github', window.location.origin);
+          setTimeout(function () { sendAuth(window.location.origin); }, 500);
+        } else {
+          document.getElementById('status').textContent =
+            'No se detectó la ventana principal (/admin). Cierra esta ventana e intenta de nuevo.';
         }
       })();
     </script>
@@ -52,13 +68,13 @@ export const onRequestGet = async ({ request, env }: { request: Request; env: En
 
   if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
     return renderPopupResponse('error', {
-      message: 'Faltan GITHUB_CLIENT_ID o GITHUB_CLIENT_SECRET en Cloudflare Pages.',
+      message: 'Faltan GITHUB_CLIENT_ID o GITHUB_CLIENT_SECRET en Cloudflare.',
     });
   }
 
   if (!code || !state || !savedState || state !== savedState) {
     return renderPopupResponse('error', {
-      message: 'Estado OAuth inválido o expirado. Intenta iniciar sesión nuevamente.',
+      message: 'Estado OAuth inválido o expirado. Cierra esta ventana e intenta nuevamente.',
     });
   }
 
